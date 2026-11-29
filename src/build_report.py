@@ -35,10 +35,10 @@ FIG_DIR = REPORTS / "figures"
 HTML_OUT = REPORTS / "relatorio_fgc.html"
 PDF_OUT = REPORTS / "Case_FGC_Henrique_Sellani.pdf"
 
-# >>> Edite aqui os links antes de enviar o relatório <<<
+# Links definitivos de produção
 LINKS = {
-    "streamlit": "[INSERIR_LINK_STREAMLIT]",
-    "github": "[INSERIR_LINK_GITHUB]",
+    "streamlit": "https://case-fgc-henrique-sellani.streamlit.app",
+    "github": "https://github.com/Sellani-Henrique/case-fgc-dados",
 }
 AUTOR, DATA_RELATORIO = "Henrique Sellani", "Dezembro/2026"
 
@@ -151,9 +151,10 @@ code { font-family: Consolas, 'Courier New', monospace; font-size: 8.8pt; backgr
 .cover-meta .val { font-size: 13pt; font-weight: 700; color: #0F1D40; }
 .links { border: 1.5px solid #1E6091; border-radius: 3mm; padding: 6mm 7mm; background: #F8FAFC; }
 .links h4 { margin-top: 0; }
-.links .row { display: flex; align-items: center; margin: 2.5mm 0; font-size: 10.5pt; }
-.links .row b { width: 78mm; color: #0F1D40; }
-.links .row span { font-family: Consolas, monospace; color: #D61F69; font-weight: 700; }
+.links .row { display: flex; align-items: center; gap: 3mm; margin: 2.5mm 0; font-size: 9.8pt; }
+.links .row b { flex: 0 0 65mm; color: #0F1D40; }
+.links .row a { font-family: Consolas, monospace; font-size: 9.2pt; color: #D61F69; font-weight: 700;
+                text-decoration: underline; word-break: break-all; }
 .toc { font-size: 10pt; }
 .toc ol { padding-left: 5mm; }
 .cover-foot { font-size: 8.5pt; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 3mm; }
@@ -296,8 +297,8 @@ def build_html(g: pd.DataFrame, f: dict, meta: dict) -> str:
 
   <div class="links">
     <h4>Acesso aos entregáveis interativos</h4>
-    <div class="row"><b>Dashboard Interativo (Streamlit)</b><span>{html.escape(LINKS['streamlit'])}</span></div>
-    <div class="row"><b>Repositório GitHub (código + dados)</b><span>{html.escape(LINKS['github'])}</span></div>
+    <div class="row"><b>Dashboard Interativo (Streamlit)</b><a href="{html.escape(LINKS['streamlit'])}" target="_blank">{html.escape(LINKS['streamlit'])}</a></div>
+    <div class="row"><b>Repositório GitHub (código + dados)</b><a href="{html.escape(LINKS['github'])}" target="_blank">{html.escape(LINKS['github'])}</a></div>
     <p class="small" style="margin:2mm 0 0">O dashboard permite alternar entre o recorte oficial do case
       (2022–2025) e a base contínua atualizada semanalmente, com visão nominal ou real.</p>
   </div>

@@ -1,10 +1,15 @@
 # Case Técnico FGC — Pesquisa, Modelagem e Dados
 
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-0F1D40?logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-D61F69?logo=streamlit&logoColor=white)
-![ETL Semanal](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-1E6091?logo=githubactions&logoColor=white)
+[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-D61F69?logo=streamlit&logoColor=white)](https://case-fgc-henrique-sellani.streamlit.app)
+[![ETL Semanal](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-1E6091?logo=githubactions&logoColor=white)](https://github.com/Sellani-Henrique/case-fgc-dados/actions)
 ![Status](https://img.shields.io/badge/Pipeline-Saud%C3%A1vel-16A34A)
 ![License](https://img.shields.io/badge/Finalidade-Case%20T%C3%A9cnico%20FGC-64748B)
+
+> **Links de Produção:**
+> - **Dashboard Interativo (Streamlit Cloud):** https://case-fgc-henrique-sellani.streamlit.app
+> - **Repositório Oficial (GitHub):** https://github.com/Sellani-Henrique/case-fgc-dados
+> - **Relatório Executivo (PDF):** [`reports/Case_FGC_Henrique_Sellani.pdf`](reports/Case_FGC_Henrique_Sellani.pdf)
 
 Pipeline 100% automatizado de engenharia de dados, painel analítico interativo e geração programática de relatório executivo (PDF) para monitoramento dos **depósitos bancários no Brasil** (à vista, poupança e a prazo) e de seus condicionantes macroeconômicos (**PIB mensal, IBC-Br, Selic, IPCA e Desocupação**) via API oficial do **Banco Central do Brasil (SGS)**.
 
