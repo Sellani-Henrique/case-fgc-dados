@@ -136,20 +136,20 @@ code { font-family: Consolas, 'Courier New', monospace; font-size: 8.8pt; backgr
        text-transform: uppercase; margin-bottom: 1mm; }
 
 /* Capa */
-.cover { height: 257mm; display: flex; flex-direction: column; justify-content: space-between;
+.cover { height: 244mm; display: flex; flex-direction: column; justify-content: space-between;
          page-break-after: always; }
-.cover-band { background: #0F1D40; color: #fff; padding: 22mm 14mm 18mm; border-radius: 3mm;
-              position: relative; overflow: hidden; }
-.cover-band:after { content: ""; position: absolute; right: -25mm; top: -25mm; width: 80mm; height: 80mm;
-                    border-radius: 50%; background: #D61F69; opacity: .9; }
-.cover-band .kicker { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #F9A8D4; }
-.cover-band h1 { color: #fff; font-size: 27pt; margin: 4mm 0 3mm; max-width: 140mm; position: relative; z-index: 1; }
+.cover-band { background: #0F1F4B; color: #fff; padding: 19mm 14mm 16mm; border-radius: 3mm;
+              position: relative; }
+.cover-accent { position: absolute; top: 0; right: 0; width: 56mm; height: 56mm; pointer-events: none; display: block; }
+.cover-band .kicker { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #F9A8D4;
+                      position: relative; z-index: 1; }
+.cover-band h1 { color: #fff; font-size: 27pt; margin: 3.5mm 0 2.5mm; max-width: 140mm; position: relative; z-index: 1; }
 .cover-band .sub { font-size: 12pt; color: #CBD5E1; max-width: 135mm; position: relative; z-index: 1; }
-.cover-meta { display: flex; gap: 10mm; margin-top: 12mm; }
+.cover-meta { display: flex; gap: 10mm; margin-top: 9mm; }
 .cover-meta div { border-left: 3px solid #D61F69; padding-left: 4mm; }
 .cover-meta .lbl { font-size: 8pt; text-transform: uppercase; letter-spacing: .1em; color: #64748B; }
 .cover-meta .val { font-size: 13pt; font-weight: 700; color: #0F1D40; }
-.links { border: 1.5px solid #1E6091; border-radius: 3mm; padding: 6mm 7mm; background: #F8FAFC; }
+.links { border: 1.5px solid #1E6091; border-radius: 3mm; padding: 5mm 7mm; background: #F8FAFC; }
 .links h4 { margin-top: 0; }
 .links .row { display: flex; align-items: center; gap: 3mm; margin: 2.5mm 0; font-size: 9.8pt; }
 .links .row b { flex: 0 0 65mm; color: #0F1D40; }
@@ -283,6 +283,14 @@ def build_html(g: pd.DataFrame, f: dict, meta: dict) -> str:
 <div class="cover">
   <div>
     <div class="cover-band">
+      <svg class="cover-accent" viewBox="0 0 56 56" aria-hidden="true">
+        <defs>
+          <clipPath id="bandCorner">
+            <path d="M 0,0 L 53,0 A 3,3 0 0 1 56,3 L 56,56 L 0,56 Z"/>
+          </clipPath>
+        </defs>
+        <circle cx="41" cy="15" r="40" fill="#D61F69" clip-path="url(#bandCorner)"/>
+      </svg>
       <div class="kicker">Fundo Garantidor de Créditos · Processo Seletivo</div>
       <h1>Case de Estágio em Pesquisa, Modelagem e Dados</h1>
       <div class="sub">Garantia de depósitos, dinâmica da captação bancária e ciclo macroeconômico
