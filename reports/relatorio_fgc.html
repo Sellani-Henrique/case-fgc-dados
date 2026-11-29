@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Case FGC – Pesquisa, Modelagem e Dados – Henrique Sellani</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #1F2937; font-size: 9.8pt;
+       line-height: 1.5; margin: 0; }
+h1, h2, h3, h4 { color: #0F1D40; line-height: 1.25; page-break-after: avoid; }
+h2 { font-size: 15.5pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2.5px solid #D61F69; }
+h3 { font-size: 12pt; margin: 6mm 0 2mm; color: #1E6091; }
+h4 { font-size: 10.5pt; margin: 4mm 0 1.5mm; }
+p { margin: 0 0 2.6mm; text-align: justify; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+a { color: #1E6091; }
+code { font-family: Consolas, 'Courier New', monospace; font-size: 8.8pt; background: #F1F5F9;
+       padding: 0.2mm 1.2mm; border-radius: 2px; color: #0F1D40; }
+.section { page-break-before: always; }
+.tag { display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: .08em; color: #D61F69;
+       text-transform: uppercase; margin-bottom: 1mm; }
+
+/* Capa */
+.cover { height: 257mm; display: flex; flex-direction: column; justify-content: space-between;
+         page-break-after: always; }
+.cover-band { background: #0F1D40; color: #fff; padding: 22mm 14mm 18mm; border-radius: 3mm;
+              position: relative; overflow: hidden; }
+.cover-band:after { content: ""; position: absolute; right: -25mm; top: -25mm; width: 80mm; height: 80mm;
+                    border-radius: 50%; background: #D61F69; opacity: .9; }
+.cover-band .kicker { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #F9A8D4; }
+.cover-band h1 { color: #fff; font-size: 27pt; margin: 4mm 0 3mm; max-width: 140mm; position: relative; z-index: 1; }
+.cover-band .sub { font-size: 12pt; color: #CBD5E1; max-width: 135mm; position: relative; z-index: 1; }
+.cover-meta { display: flex; gap: 10mm; margin-top: 12mm; }
+.cover-meta div { border-left: 3px solid #D61F69; padding-left: 4mm; }
+.cover-meta .lbl { font-size: 8pt; text-transform: uppercase; letter-spacing: .1em; color: #64748B; }
+.cover-meta .val { font-size: 13pt; font-weight: 700; color: #0F1D40; }
+.links { border: 1.5px solid #1E6091; border-radius: 3mm; padding: 6mm 7mm; background: #F8FAFC; }
+.links h4 { margin-top: 0; }
+.links .row { display: flex; align-items: center; margin: 2.5mm 0; font-size: 10.5pt; }
+.links .row b { width: 78mm; color: #0F1D40; }
+.links .row span { font-family: Consolas, monospace; color: #D61F69; font-weight: 700; }
+.toc { font-size: 10pt; }
+.toc ol { padding-left: 5mm; }
+.cover-foot { font-size: 8.5pt; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 3mm; }
+
+/* Componentes */
+.box { border-left: 4px solid #1E6091; background: #F1F5F9; padding: 3.5mm 5mm; margin: 3mm 0 4mm;
+       border-radius: 0 2mm 2mm 0; page-break-inside: avoid; }
+.box.mag { border-left-color: #D61F69; background: #FDF2F8; }
+.box.navy { border-left-color: #0F1D40; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.box-title { font-weight: 700; color: #0F1D40; margin-bottom: 1.5mm; font-size: 10pt; }
+.grid2 { display: flex; gap: 5mm; page-break-inside: avoid; }
+.grid2 > div { flex: 1; }
+.kpis { display: flex; gap: 3mm; margin: 3mm 0 5mm; page-break-inside: avoid; }
+.kpi { flex: 1; border: 1px solid #E2E8F0; border-top: 3px solid #0F1D40; border-radius: 2mm;
+       padding: 3mm; text-align: center; }
+.kpi:nth-child(2) { border-top-color: #D61F69; } .kpi:nth-child(3) { border-top-color: #1E6091; }
+.kpi .v { font-size: 15pt; font-weight: 800; color: #0F1D40; }
+.kpi .l { font-size: 7.8pt; color: #64748B; text-transform: uppercase; letter-spacing: .05em; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 2mm 0 4mm;
+        page-break-inside: avoid; }
+th { background: #0F1D40; color: #fff; text-align: left; padding: 1.8mm 2mm; font-weight: 600; }
+td { padding: 1.5mm 2mm; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+tr:nth-child(even) td { background: #F8FAFC; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.pos { color: #1E6091; font-weight: 700; } .neg { color: #D61F69; font-weight: 700; }
+figure { margin: 3mm 0 5mm; page-break-inside: avoid; }
+figure img { width: 100%; border: 1px solid #E2E8F0; border-radius: 1.5mm; }
+figcaption { font-size: 8.8pt; color: #475569; margin-top: 1.5mm; }
+figcaption b { color: #0F1D40; }
+.flow { display: flex; align-items: stretch; gap: 1.5mm; margin: 3mm 0 4mm; page-break-inside: avoid; }
+.flow div { flex: 1; background: #0F1D40; color: #fff; font-size: 8pt; padding: 2.5mm; border-radius: 1.5mm;
+            text-align: center; }
+.flow div:nth-child(even) { background: #1E6091; }
+.flow div b { display: block; color: #F9A8D4; font-size: 7.5pt; margin-bottom: .8mm; }
+.refs li { font-size: 9pt; margin-bottom: 2mm; }
+.small { font-size: 8.6pt; color: #64748B; }
+</style></head><body>
+
+<!-- ============================== CAPA ============================== -->
+<div class="cover">
+  <div>
+    <div class="cover-band">
+      <div class="kicker">Fundo Garantidor de Créditos · Processo Seletivo</div>
+      <h1>Case de Estágio em Pesquisa, Modelagem e Dados</h1>
+      <div class="sub">Garantia de depósitos, dinâmica da captação bancária e ciclo macroeconômico
+        no Brasil (jan/2022 – dez/2025), com pipeline de dados automatizado.</div>
+    </div>
+    <div class="cover-meta">
+      <div><div class="lbl">Autor</div><div class="val">Henrique Sellani</div></div>
+      <div><div class="lbl">Data</div><div class="val">Dezembro/2026</div></div>
+      <div><div class="lbl">Fontes</div><div class="val">BCB (SGS) · IBGE</div></div>
+    </div>
+  </div>
+
+  <div class="links">
+    <h4>Acesso aos entregáveis interativos</h4>
+    <div class="row"><b>Dashboard Interativo (Streamlit)</b><span>[INSERIR_LINK_STREAMLIT]</span></div>
+    <div class="row"><b>Repositório GitHub (código + dados)</b><span>[INSERIR_LINK_GITHUB]</span></div>
+    <p class="small" style="margin:2mm 0 0">O dashboard permite alternar entre o recorte oficial do case
+      (2022–2025) e a base contínua atualizada semanalmente, com visão nominal ou real.</p>
+  </div>
+
+  <div class="toc">
+    <h4>Sumário</h4>
+    <ol>
+      <li>Questão 1 – Vantagens e desvantagens de um Fundo Garantidor de Depósitos</li>
+      <li>Questão 2a – Base de dados e metodologia (arquitetura medalhão)</li>
+      <li>Questão 2b – Visualizações</li>
+      <li>Questão 2c – Interpretação econômica (jan/2022 – dez/2025)</li>
+      <li>Questão 3 – Fluxo de atualização e experiência do usuário final</li>
+      <li>Referências</li>
+    </ol>
+  </div>
+  <div class="cover-foot">Todos os números deste relatório são calculados automaticamente a partir da base
+    <code>data/gold/base_fgc_consolidada.parquet</code> pelo script <code>src/build_report.py</code>.</div>
+</div>
+
+<!-- ============================== Q1 ============================== -->
+<div>
+<span class="tag">Questão 1</span>
+<h2>Vantagens e desvantagens de um Fundo Garantidor de Depósitos</h2>
+<p>Bancos transformam passivos líquidos e de curto prazo (depósitos) em ativos ilíquidos e de longo prazo
+(crédito). Essa <i>transformação de maturidade</i> é socialmente valiosa, mas torna o sistema vulnerável a
+crises de confiança. Um Fundo Garantidor de Depósitos (FGD), como o FGC no Brasil, é um arranjo de
+seguro que assegura ao depositante a devolução dos recursos até um limite em caso de intervenção ou
+liquidação da instituição.</p>
+
+<h3>Vantagens</h3>
+<ol>
+  <li><b>Prevenção de corridas bancárias (Diamond &amp; Dybvig, 1983).</b> No modelo, há dois equilíbrios de
+    Nash: um eficiente, em que só os depositantes com necessidade de liquidez sacam, e um de corrida, em que
+    todos sacam por temerem que os outros o façam – e mesmo um banco solvente quebra. A garantia elimina o
+    incentivo ao saque preventivo e seleciona o equilíbrio bom; idealmente, o seguro é quase nunca acionado.</li>
+  <li><b>Redução da assimetria de informação.</b> O pequeno depositante não tem capacidade técnica nem
+    escala para monitorar a carteira de crédito de um banco. A garantia torna desnecessário esse
+    monitoramento custoso e impede que boatos sobre uma instituição se propaguem como pânico.</li>
+  <li><b>Proteção ao pequeno depositante.</b> Concentra a proteção em quem tem menor capacidade de
+    diversificar e de absorver perdas, com forte componente de inclusão financeira e de proteção da
+    poupança das famílias.</li>
+  <li><b>Mitigação de risco sistêmico e contágio.</b> Ao conter corridas na origem, evita que a falência de
+    uma instituição contamine outras via mercado interbancário, liquidação forçada de ativos (<i>fire sales</i>)
+    e perda generalizada de confiança, preservando o canal de crédito e o sistema de pagamentos.</li>
+  <li><b>Estímulo à concorrência bancária.</b> Sem garantia, depositantes migrariam para bancos percebidos
+    como <i>too big to fail</i>, que contam com resgate implícito do Estado. A garantia explícita nivela o campo
+    para bancos médios e pequenos captarem (ex.: CDBs), reduzindo a concentração do setor.</li>
+</ol>
+
+<h3>Desvantagens</h3>
+<ol>
+  <li><b>Risco moral (<i>moral hazard</i>) dos bancos.</b> Com captação garantida, a instituição pode assumir
+    mais risco nos ativos: os ganhos ficam com os acionistas e parte das perdas é socializada pelo fundo.
+    O incentivo é maior em bancos próximos da insolvência (“apostar na ressurreição”).</li>
+  <li><b>Risco moral do depositante e menor disciplina de mercado.</b> Garantidos, os depositantes passam a
+    escolher o banco apenas pela maior taxa, sem exigir prêmio de risco nem retirar recursos de instituições
+    frágeis – o que permite a bancos arriscados captarem barato e crescerem.</li>
+  <li><b>Custo regulatório e repasse ao <i>spread</i>.</b> As contribuições são custo para as instituições e
+    tendem a ser repassadas ao tomador (spread maior) ou ao depositante (remuneração menor). Com prêmio fixo,
+    bancos prudentes subsidiam os arriscados.</li>
+</ol>
+
+<div class="box navy">
+  <div class="box-title">Mitigação institucional</div>
+  <ul>
+    <li><b>Teto de cobertura por CPF/CNPJ e por instituição</b> (no FGC, R$ 250 mil por instituição, com limite global
+      de <b>R$ 1 milhão a cada 4 anos por CPF/CNPJ</b>): protege o pequeno poupador e mantém exposto o grande
+      investidor, preservando o incentivo a monitorar.</li>
+    <li><b>Contribuições ajustadas ao risco (<i>risk-based premiums</i>)</b>: além da contribuição ordinária, o FGC
+      aplica mecanismos de <b>contribuição adicional</b> ligados ao perfil de captação e risco das instituições,
+      internalizando o custo do risco conforme os IADI Core Principles.</li>
+    <li><b>Supervisão prudencial forte (Basileia III / BCB)</b>: requisitos de capital e liquidez (LCR, NSFR),
+      intervenção tempestiva e regimes de resolução reduzem a probabilidade e a severidade de acionamento.</li>
+  </ul>
+</div>
+</div>
+
+<!-- ============================== Q2a ============================== -->
+<div class="section">
+<span class="tag">Questão 2a</span>
+<h2>Base de dados e metodologia</h2>
+<p>A coleta é feita por um pipeline Python 100% automatizado (<code>src/etl_pipeline.py</code>) que consulta a
+API pública do <b>SGS/BCB</b>. As séries do IBGE (IPCA e PNAD Contínua) são obtidas na sua republicação oficial
+no SGS, o que unifica o formato, a autenticação e o tratamento de erros sem alterar os valores.
+A base final tem <b>48 meses (jan/2022–dez/2025) e nenhum valor nulo</b>.</p>
+
+<table>
+  <tr><th>Coluna</th><th>Série</th><th>Código</th><th>Unidade</th><th>Justificativa</th></tr>
+  <tr><td><code>dep_vista</code></td><td>Depósitos à vista (saldo fim de período)</td><td>SGS 27790</td><td>R$ mil → R$ milhões</td><td>Componente do M1; captação sem remuneração, sensível ao ciclo de transações.</td></tr><tr><td><code>dep_poupanca</code></td><td>Depósitos de poupança (SBPE + rural)</td><td>SGS 7836</td><td>R$ milhões</td><td>Saldo total da caderneta – principal aplicação do pequeno poupador.</td></tr><tr><td><code>dep_prazo</code></td><td>Depósitos a prazo (saldo fim de período)</td><td>SGS 27805</td><td>R$ mil → R$ milhões</td><td>Componente do M2 (CDB/RDB); captação remunerada, elegível à garantia do FGC.</td></tr><tr><td><code>pib_mensal</code></td><td>PIB mensal – valores correntes</td><td>SGS 4380</td><td>R$ milhões</td><td>Única medida mensal do PIB em R$; base para Depósitos/PIB (soma móvel 12m).</td></tr><tr><td><code>ibc_br</code></td><td>IBC-Br (índice, com ajuste sazonal; 2002=100)</td><td>SGS 24364</td><td>índice</td><td>Proxy mensal de atividade em volume (real), sem distorção de preços e sazonalidade.</td></tr><tr><td><code>selic_meta</code></td><td>Selic Meta</td><td>SGS 432</td><td>% a.a. (diária → fim de mês)</td><td>Instrumento de política monetária definido pelo Copom.</td></tr><tr><td><code>selic_efetiva_aa</code></td><td>Selic acumulada no mês anualizada (252)</td><td>SGS 4189</td><td>% a.a.</td><td>Taxa efetivamente praticada; usada no cálculo do juro real ex-post.</td></tr><tr><td><code>ipca_mm</code></td><td>IPCA – variação mensal</td><td>SGS 433</td><td>% a.m.</td><td>Índice oficial de inflação (IBGE); base do deflator.</td></tr><tr><td><code>ipca_12m_bcb</code></td><td>IPCA – acumulado 12 meses</td><td>SGS 13522</td><td>% (12m)</td><td>Série oficial; usada para validar o índice recomputado (desvio máx. 0,005 p.p.).</td></tr><tr><td><code>desemprego</code></td><td>Taxa de desocupação – PNAD Contínua</td><td>SGS 24369</td><td>% (trim. móvel)</td><td>Medida oficial do IBGE para o mercado de trabalho (republicada no SGS).</td></tr>
+</table>
+
+<h3>Arquitetura medalhão</h3>
+<div class="flow">
+  <div><b>BRONZE</b>JSON bruto da API + metadados (URL, timestamp, nº de linhas)</div>
+  <div><b>SILVER</b>Tipagem, deduplicação, frequência mensal e unidade padronizada</div>
+  <div><b>GOLD</b>Base consolidada, deflacionamento, YoY, Depósitos/PIB, juro real</div>
+  <div><b>CONSUMO</b>Dashboard Streamlit, PNGs e este relatório PDF</div>
+</div>
+
+<h3>Tratamentos aplicados</h3>
+<ul>
+  <li><b>Escalas:</b> depósitos à vista (27790) e a prazo (27805) vêm em <b>R$ mil</b> e são divididos por 1.000
+    para <b>R$ milhões</b>, mesma unidade da poupança e do PIB. Sem isso a soma dos componentes seria inválida.
+    <code>depositos_totais = dep_vista + dep_poupanca + dep_prazo</code>.</li>
+  <li><b>Frequência:</b> a Selic Meta (diária) é reduzida ao último valor de cada mês, coerente com os saldos
+    de depósitos, que são posições de fim de período.</li>
+  <li><b>Janela estendida:</b> a coleta começa em <b>jan/2021</b>. Os 12 meses extras permitem calcular variações
+    interanuais (YoY) e o PIB acumulado em 12 meses já em jan/2022, sem perda de observações. Depois o recorte
+    é fechado em jan/2022–dez/2025.</li>
+  <li><b>Deflacionamento:</b> a partir do IPCA mensal é construído um índice encadeado
+    <i>I<sub>t</sub> = ∏ (1 + π<sub>t</sub>)</i>, normalizado em <b>dez/2025 = 100</b>. As séries reais (sufixo <code>_real</code>) são
+    <code>nominal / (I_t / 100)</code>, em R$ milhões constantes de dez/2025. O IPCA 12m recomputado bate com a série
+    oficial 13522 com desvio máximo de 0,005 p.p.</li>
+  <li><b>Derivadas:</b> Depósitos/PIB (% do PIB acumulado em 12m) e juro real ex-post
+    <code style="white-space:nowrap">(1 + Selic efetiva) / (1 + IPCA 12m) &minus; 1</code>.</li>
+  <li><b>Robustez:</b> retry exponencial para erros HTTP 429/5xx, validação de resposta vazia, log por série e
+    checagem automática de nulos e defasagens.</li>
+</ul>
+<div class="box">
+  <div class="box-title">Por que PIB mensal (4380) e IBC-Br (24364)?</div>
+  <p>O PIB das Contas Nacionais é trimestral. O SGS 4380 é a estimativa mensal do BCB em valores correntes: tem
+  a escala certa para a razão Depósitos/PIB, mas mistura preço e quantidade. O IBC-Br com ajuste sazonal mede a
+  atividade em volume, livre de inflação e sazonalidade, e por isso é a melhor proxy mensal do ciclo real.
+  Usar os dois separa o efeito nominal do real.</p>
+</div>
+</div>
+
+<!-- ============================== Q2b ============================== -->
+<div class="section">
+<span class="tag">Questão 2b</span>
+<h2>Visualizações</h2>
+<p>Os gráficos são gerados por funções reutilizáveis (<code>src/charts.py</code>) com a paleta institucional e
+exportados em alta resolução (2200×1100 px). As mesmas funções alimentam o dashboard interativo.</p>
+
+<figure><img src="file:///C:/Users/ricco/Desktop/Henrique/Python/case-fgc-dados/reports/figures/01_depositos_nominal_vs_real.png">
+<figcaption><b>Figura 1 – Depósitos totais: nominal vs. real (R$ bi de dez/2025).</b> Duas linhas sobre o mesmo
+eixo mostram o quanto do crescimento é só inflação. A distância entre elas no início do período é o efeito
+acumulado do IPCA. A anotação traz a variação acumulada de cada versão.</figcaption></figure>
+
+<figure><img src="file:///C:/Users/ricco/Desktop/Henrique/Python/case-fgc-dados/reports/figures/02_composicao_depositos.png">
+<figcaption><b>Figura 2 – Composição dos depósitos (participação % e saldo em R$ bi).</b> A área empilhada em
+100% mostra a migração entre modalidades independentemente do tamanho total. O painel em R$ bi mostra que essa
+migração ocorreu com o estoque total crescendo.</figcaption></figure>
+
+<figure><img src="file:///C:/Users/ricco/Desktop/Henrique/Python/case-fgc-dados/reports/figures/03_depositos_reais_vs_juros.png">
+<figcaption><b>Figura 3 – Depósitos reais (YoY %) vs. Selic Meta e juro real ex-post.</b> Eixo duplo porque as
+grandezas têm escalas distintas: barras para o crescimento real dos depósitos e linhas para o ciclo de juros.
+Fica visível que a retomada do crescimento real acompanha o juro real, não a Selic nominal.</figcaption></figure>
+
+<figure><img src="file:///C:/Users/ricco/Desktop/Henrique/Python/case-fgc-dados/reports/figures/04_painel_macro_2x2.png">
+<figcaption><b>Figura 4 – Painel macroeconômico.</b> Um painel 2×2 (<i>small multiples</i>), com um eixo
+por variável, evita comparar escalas incompatíveis: Depósitos/PIB, IPCA 12m, desocupação e IBC-Br.</figcaption></figure>
+
+<figure><img src="file:///C:/Users/ricco/Desktop/Henrique/Python/case-fgc-dados/reports/figures/05_matriz_correlacao.png">
+<figcaption><b>Figura 5 – Matriz de correlação de Pearson (níveis).</b> O heatmap divergente (magenta negativo,
+azul positivo, branco nulo) resume sinal e intensidade das relações. Ele deve ser lido junto com a nota
+econométrica da Questão 2c.</figcaption></figure>
+</div>
+
+<!-- ============================== Q2c ============================== -->
+<div class="section">
+<span class="tag">Questão 2c</span>
+<h2>Interpretação econômica (jan/2022 – dez/2025)</h2>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">R$ 3,19 tri → R$ 5,06 tri</div><div class="l">Depósitos totais</div></div>
+  <div class="kpi"><div class="v">+58,6%</div><div class="l">Variação nominal</div></div>
+  <div class="kpi"><div class="v">+31,8%</div><div class="l">Variação real (IPCA)</div></div>
+  <div class="kpi"><div class="v">57,9% → 73,1%</div><div class="l">Share depósitos a prazo</div></div>
+</div>
+
+<h3>1. Expansão expressiva, inclusive em termos reais</h3>
+<p>Os depósitos totais passaram de <b>R$ 3,19 tri</b> em 01/2022 para <b>R$ 5,06 tri</b> em
+12/2025: alta de <b>+58,6% nominal</b> e <b>+31,8% real</b>. A inflação explica parte do
+crescimento, mas o estoque real cresceu bem acima da atividade. Os depósitos subiram de
+<b>35,2%</b> para <b>39,7% do PIB</b> (12m), indicando aprofundamento
+financeiro. Cabe distinguir os <b>depósitos elegíveis</b> (estoque agregado do SGS analisado aqui) dos
+<b>depósitos efetivamente cobertos</b> pelo FGC (parcela abaixo do teto de R$ 250 mil por depositante e instituição).
+A Figura 1 mostra que a série real ficou
+praticamente estável ao longo de 2022, quando o IPCA chegou a 12,1% em 12 meses
+(abr/22), e acelerou a partir de 2023.</p>
+
+<h3>2. Efeito substituição: da poupança para os depósitos a prazo</h3>
+<table>
+  <tr><th>Componente</th><th class="num">01/2022 (R$)</th><th class="num">Share</th><th class="num">12/2025 (R$)</th>
+      <th class="num">Share</th><th class="num">Δ share</th><th class="num">Var. nominal</th><th class="num">Var. real</th></tr>
+  <tr><td>À vista</td><td class='num'>R$ 327,8 bi</td><td class='num'>10,3%</td><td class='num'>R$ 340,6 bi</td><td class='num'>6,7%</td><td class='num neg'>−3,5 p.p.</td><td class='num pos'>+3,9%</td><td class='num neg'>−13,6%</td></tr><tr><td>Poupança</td><td class='num'>R$ 1.016,3 bi</td><td class='num'>31,8%</td><td class='num'>R$ 1.022,1 bi</td><td class='num'>20,2%</td><td class='num neg'>−11,6 p.p.</td><td class='num pos'>+0,6%</td><td class='num neg'>−16,4%</td></tr><tr><td>A prazo</td><td class='num'>R$ 1.847,7 bi</td><td class='num'>57,9%</td><td class='num'>R$ 3.698,7 bi</td><td class='num'>73,1%</td><td class='num pos'>+15,2 p.p.</td><td class='num pos'>+100,2%</td><td class='num pos'>+66,4%</td></tr><tr><td><b>Total</b></td><td class='num'><b>R$ 3.191,9 bi</b></td><td class='num'>100%</td><td class='num'><b>R$ 5.061,4 bi</b></td><td class='num'>100%</td><td class='num'>–</td><td class='num pos'>+58,6%</td><td class='num pos'>+31,8%</td></tr>
+</table>
+<p>A mudança mais marcante é a <b>recomposição da carteira</b>. Os depósitos a prazo saltaram de
+<b>57,9%</b> para <b>73,1%</b> do total
+(<b>+15,2 p.p.</b>) e dobraram de tamanho (+100,2% nominal).
+Já a <b>poupança ficou estagnada em termos nominais</b> (R$ 1.016,3 bi → R$ 1.022,1 bi), o que corresponde a uma
+<b>perda real de 16,4%</b>. Os depósitos à vista também perderam peso
+(10,3% → 6,7%; −13,6% real).</p>
+<p>O mecanismo é o custo de oportunidade. A remuneração da poupança é limitada (0,5% a.m. + TR enquanto a Selic
+supera 8,5% a.a.), enquanto CDBs e RDBs acompanham o CDI. Com a Selic atingindo o pico de
+15,00% a.a. no encerramento do período, o diferencial ficou grande o bastante para a migração. Também pesam a
+digitalização (bancos digitais com CDBs de liquidez diária) e a garantia do FGC sobre CDBs até R$ 250 mil, que
+reduz o risco percebido de emissores médios.</p>
+
+<h3>3. Juros: o que importa é a taxa real</h3>
+<div class="grid2">
+<div>
+<p>A correlação dos depósitos reais com a <b>Selic nominal é fraca (ρ = 0,185)</b>,
+mas com o <b>juro real ex-post é bem mais forte (ρ = 0,635)</b>. A
+Selic já estava em 9,25% em 01/2022 e subiu rapidamente, mas com o IPCA acima de 10% o juro
+real era negativo (-1,1%). Nessa fase a aplicação “perdia” para a inflação, e os depósitos
+reais encolheram. Com a desinflação, o juro real chegou a 10,2%
+(dez/25), favorecendo a acumulação de ativos remunerados.</p>
+</div>
+<div>
+<div class="box mag">
+<div class="box-title">Inflação corrói o estoque real</div>
+<p>A correlação negativa com o <b>IPCA 12m (ρ = -0,685)</b> reflete o efeito
+mecânico do deflator e o comportamental (uso de reservas sob inflação alta). O IPCA acumulado entre 01/2022 e 12/2025
+(47 meses) foi de <b>20,3%</b> (ou 21,0% nos 48 meses cheios, incluindo 01/2022),
+fechando a relação entre as altas nominal (+58,6%) e real (+31,8%).</p>
+</div>
+</div>
+</div>
+
+<h3>4. Mercado de trabalho aquecido e atividade</h3>
+<p>A taxa de desocupação caiu de <b>11,2%</b> para <b>5,1%</b>, mínima da série histórica
+da PNAD Contínua, com <b>ρ = -0,957</b> em relação aos depósitos reais.
+Mais emprego e renda ampliam a capacidade de poupança das famílias e o fluxo de recursos para o sistema bancário.
+A atividade (IBC-Br) também tem correlação alta em nível (ρ = 0,959).</p>
+
+<table>
+  <tr><th>Correlação de Pearson – níveis</th><th class='num'>PIB mensal</th><th class='num'>IBC-Br</th><th class='num'>Selic Meta</th><th class='num'>Juro Real ex-post</th><th class='num'>IPCA 12m</th><th class='num'>Desemprego</th></tr>
+  <tr><td><b>Depósitos Totais (nominal)</b></td><td class='num pos'>0,949</td><td class='num pos'>0,972</td><td class='num pos'>0,253</td><td class='num pos'>0,636</td><td class='num neg'>-0,644</td><td class='num neg'>-0,951</td></tr><tr><td><b>Depósitos Totais (real)</b></td><td class='num pos'>0,935</td><td class='num pos'>0,959</td><td class='num pos'>0,185</td><td class='num pos'>0,635</td><td class='num neg'>-0,685</td><td class='num neg'>-0,957</td></tr>
+</table>
+
+<div class="box navy">
+<div class="box-title">Nota econométrica: correlação em nível vs. variação interanual</div>
+<p>Correlações em <b>nível</b> entre séries com tendência (depósitos, PIB, IBC-Br e desemprego em queda contínua)
+tendem a ser altas mesmo sem relação causal, o problema da <b>regressão espúria</b> (Granger &amp; Newbold, 1974).
+Para controlar a tendência comum, recalculamos as correlações com o <b>crescimento real interanual (YoY)</b>
+dos depósitos:</p>
+<table style="margin-bottom:2mm">
+  <tr><th>Depósitos reais (YoY) vs.</th><th class='num'>PIB mensal (YoY)</th><th class='num'>IBC-Br (YoY)</th><th class='num'>Juro Real ex-post</th><th class='num'>Selic Meta</th><th class='num'>IPCA 12m</th><th class='num'>Desemprego</th></tr>
+  <tr><td><b>ρ</b></td><td class='num neg'>-0,423</td><td class='num pos'>0,145</td><td class='num pos'>0,650</td><td class='num neg'>-0,176</td><td class='num neg'>-0,913</td><td class='num neg'>-0,536</td></tr>
+</table>
+<p>Em variação, a associação com o crescimento do PIB desaparece ou muda de sinal, indicando que a correlação em nível
+decorria da tendência comum. As variáveis de preço do dinheiro preservam o sinal esperado, mas há um <b>efeito
+mecânico compartilhado</b>: o termo <code style="white-space:nowrap">&minus;IPCA 12m</code> entra tanto na construção do
+<b>juro real ex-post</b> (<code style="white-space:nowrap">&approx; Selic &minus; IPCA 12m</code>) quanto no deflator dos
+depósitos reais (YoY), inflando parcialmente a correlação de <b>+0,650</b>. Com 48
+observações mensais (sobrepostas em YoY e PNAD móvel), os números são <b>descritivos e não causais</b>; inferência
+formal exigiria testes ADF/cointegração e modelos VAR/VECM.</p>
+</div>
+</div>
+
+<!-- ============================== Q3 ============================== -->
+<div class="section">
+<span class="tag">Questão 3</span>
+<h2>Fluxo de atualização mensal e experiência do usuário final</h2>
+<p>O fluxo não é apenas uma proposta: ele já está <b>implementado e versionado</b> no repositório. O enunciado fala
+em atualização mensal, mas optamos por uma <b>cadência semanal</b>, porque BCB e IBGE divulgam em dias diferentes
+do mês. Rodar toda semana captura cada divulgação e revisão poucos dias após a publicação, a custo zero.</p>
+
+<div class="flow">
+  <div><b>1 · AGENDAMENTO</b>GitHub Actions<br><code style="background:none;color:#fff">0 11 * * 1</code><br>seg 08h BRT + manual</div>
+  <div><b>2 · EXTRAÇÃO</b>Runner Ubuntu, Python 3.12, API SGS com retry</div>
+  <div><b>3 · TRATAMENTO</b>Bronze → Silver → Gold, validações e deflator</div>
+  <div><b>4 · PUBLICAÇÃO</b>Commit condicional <code style="background:none;color:#fff">[skip ci]</code> em <code style="background:none;color:#fff">data/gold/</code></div>
+  <div><b>5 · CONSUMO</b>Streamlit Cloud reimplanta e o usuário vê os dados novos</div>
+</div>
+
+<h3>Arquitetura em produção</h3>
+<ul>
+  <li><b>Gatilhos:</b> <code>schedule</code> (<code>cron: '0 11 * * 1'</code>) e <code>workflow_dispatch</code> para
+    execução sob demanda (por exemplo, logo após um Copom ou a divulgação do IPCA).</li>
+  <li><b>Commit condicional:</b> após o ETL, <code>git diff --staged --quiet data/gold/</code> verifica se algo mudou.
+    Só há <code>commit</code>/<code>push</code> quando há dado novo ou revisado, o que evita commits vazios e deixa
+    um histórico auditável de cada versão da base. O sufixo <code>[skip ci]</code> evita loops de execução.</li>
+  <li><b>Duas saídas Gold:</b> <code>base_fgc_consolidada</code> (recorte fixo 2022–2025, reprodutível para o case) e
+    <code>base_fgc_live</code> (até o último mês disponível), além de <code>metadata_atualizacao.json</code>.</li>
+  <li><b>Distribuição:</b> o Streamlit Community Cloud fica conectado ao branch principal e reimplanta a cada push.</li>
+</ul>
+
+<h3>Experiência do usuário final</h3>
+<div class="grid2">
+<div>
+<ul>
+  <li><b>Menu <code>⋮ Saúde dos Dados</code> (observabilidade):</b> posicionado no cabeçalho do painel, exibe o
+    <i>badge</i> de status geral do pipeline, o timestamp em <b>BRT</b> (29/11/2026 13:36:13 BRT), a tabela de status por série
+    (atualizada vs. defasagem de calendário, lida de <code>metadata_atualizacao.json</code>) e conta com
+    <i>fallback</i> automático para o cache Silver caso a API oscile. No caso real observado, o <b>IBC-Br</b>
+    encontrava-se em <b>set/26</b>; <b>depósitos, IPCA e desemprego</b> em
+    <b>out/26</b>; e a <b>Selic</b> em <b>nov/26</b>.</li>
+  <li><b>Central de Downloads (Hub) e filtros:</b> a barra lateral concentra o seletor de base (Oficial vs. Live),
+    período, visão <b>Nominal vs. Real</b> (R$ de dez/2025) e o Hub de exportação direta (<b>CSV</b> e
+    <b>Parquet</b> da base ativa + download deste <b>Relatório Executivo em PDF</b>).</li>
+  <li><b>Leitura rápida e notas metodológicas:</b> cards executivos no topo e caixas sintéticas abaixo de cada
+    gráfico destacam o achado econômico imediato e o alerta sobre correlação espúria.</li>
+  <li><b>Camada futura – Report PDF e alertas por e-mail:</b> passo adicional no GitHub Actions executando
+    <code>export_charts.py</code> + <code>build_report.py</code> e disparando alertas/PDF via SMTP com credenciais em
+    <b>GitHub Secrets</b>.</li>
+</ul>
+</div>
+<div style="flex:0 0 52mm">
+<table>
+  <tr><th>Série</th><th class="num">Última ref.</th></tr>
+  <tr><td>Depósitos à vista</td><td class='num'>out/26</td></tr><tr><td>Poupança</td><td class='num'>out/26</td></tr><tr><td>Depósitos a prazo</td><td class='num'>out/26</td></tr><tr><td>PIB mensal</td><td class='num'>out/26</td></tr><tr><td>IBC-Br</td><td class='num'>set/26</td></tr><tr><td>Selic Meta</td><td class='num'>nov/26</td></tr><tr><td>Selic efetiva</td><td class='num'>nov/26</td></tr><tr><td>IPCA mensal</td><td class='num'>out/26</td></tr><tr><td>IPCA 12m</td><td class='num'>out/26</td></tr><tr><td>Desocupação (PNAD)</td><td class='num'>out/26</td></tr>
+</table>
+</div>
+</div>
+
+<h3>Pontos de atenção por etapa</h3>
+<table>
+  <tr><th style="width:22%">Etapa</th><th style="width:38%">Risco</th><th>Mitigação</th></tr>
+  <tr><td><b>Extração</b></td><td>Instabilidade das APIs públicas (timeouts, HTTP 429/5xx, respostas vazias) e mudanças de código ou metodologia de séries.</td>
+      <td>Retry com backoff exponencial, validação de payload, falha explícita no log (o Actions notifica por e-mail) e a última base válida continua publicada.</td></tr>
+  <tr><td><b>Tratamento</b></td><td><b>Revisões retroativas</b> (PIB mensal, IBC-Br, PNAD) alteram meses passados.</td>
+      <td><b>Reprocessamento completo</b> de toda a janela a cada execução, nunca só <i>append</i>, com o diff do Git registrando cada revisão.</td></tr>
+  <tr><td><b>Consolidação</b></td><td><b>Assincronia dos calendários</b>: o último mês fica parcialmente preenchido (por exemplo, Selic sem IPCA).</td>
+      <td>Recorte oficial fechado, base live com nulos explícitos (sem imputação silenciosa) e metadados por série; os KPIs usam o último mês com depósitos.</td></tr>
+  <tr><td><b>Publicação</b></td><td>Commits sem mudança, conflitos de push e loops de CI.</td>
+      <td><code>git diff --quiet</code>, <code>[skip ci]</code> e permissão mínima <code>contents: write</code>.</td></tr>
+  <tr><td><b>Consumo</b></td><td>Usuário interpretar dado defasado como atual ou nominal como real.</td>
+      <td>Datas de referência visíveis, visão Real em destaque e notas metodológicas no próprio painel.</td></tr>
+</table>
+</div>
+
+<!-- ============================== Referências ============================== -->
+<div class="section" style="page-break-before:auto; margin-top:8mm">
+<h2>Referências</h2>
+<ol class="refs">
+  <li>BANCO CENTRAL DO BRASIL. <i>Sistema Gerenciador de Séries Temporais (SGS)</i>. Séries 27790, 7836, 27805, 4380, 24364, 432, 4189, 433, 13522 e 24369. Disponível em: https://www3.bcb.gov.br/sgspub. API: https://api.bcb.gov.br/dados/serie/bcdata.sgs.{código}/dados.</li>
+  <li>INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). <i>Índice Nacional de Preços ao Consumidor Amplo – IPCA</i>. Disponível em: https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html.</li>
+  <li>INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). <i>Pesquisa Nacional por Amostra de Domicílios Contínua – PNAD Contínua</i>. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9171-pesquisa-nacional-por-amostra-de-domicilios-continua-mensal.html.</li>
+  <li>DIAMOND, D. W.; DYBVIG, P. H. Bank Runs, Deposit Insurance, and Liquidity. <i>Journal of Political Economy</i>, v. 91, n. 3, p. 401–419, 1983.</li>
+  <li>INTERNATIONAL ASSOCIATION OF DEPOSIT INSURERS (IADI). <i>IADI Core Principles for Effective Deposit Insurance Systems</i>. Basel: IADI, 2014. Disponível em: https://www.iadi.org.</li>
+  <li>FUNDO GARANTIDOR DE CRÉDITOS (FGC). <i>Estatuto, Regulamento e informações sobre a garantia ordinária</i>. Disponível em: https://www.fgc.org.br.</li>
+  <li>GRANGER, C. W. J.; NEWBOLD, P. Spurious Regressions in Econometrics. <i>Journal of Econometrics</i>, v. 2, n. 2, p. 111–120, 1974.</li>
+  <li>BASEL COMMITTEE ON BANKING SUPERVISION (BCBS). <i>Basel III: A global regulatory framework for more resilient banks and banking systems</i>. BIS, 2010 (rev. 2011).</li>
+</ol>
+<p class="small">Uso de IA: ferramentas de IA generativa foram usadas como apoio à programação e revisão textual, sob
+supervisão e com autoria, decisões metodológicas e validação dos resultados pelo autor.</p>
+</div>
+
+</body></html>

@@ -1,0 +1,7 @@
+pandas
+requests
+pyarrow
+plotly
+streamlit
+kaleido
+pyyaml

@@ -1,0 +1,103 @@
+{
+  "updated_at_utc": "2026-11-29T16:36:13+00:00",
+  "updated_at_brt": "29/11/2026 13:36:13 BRT",
+  "health_summary": "Saudável",
+  "live_range": [
+    "2022-01",
+    "2026-11"
+  ],
+  "last_available": {
+    "dep_vista": "2026-10",
+    "dep_poupanca": "2026-10",
+    "dep_prazo": "2026-10",
+    "pib_mensal": "2026-10",
+    "ibc_br": "2026-09",
+    "selic_meta": "2026-11",
+    "selic_efetiva_aa": "2026-11",
+    "ipca_mm": "2026-10",
+    "ipca_12m_bcb": "2026-10",
+    "desemprego": "2026-10"
+  },
+  "series": {
+    "dep_vista": {
+      "name": "Depósitos à vista (saldo fim de período)",
+      "sgs_code": 27790,
+      "last_available": "2026-10",
+      "status": "ok",
+      "last_error": null,
+      "n_rows_live": 58
+    },
+    "dep_poupanca": {
+      "name": "Depósitos de poupança (SBPE + rural, saldo)",
+      "sgs_code": 7836,
+      "last_available": "2026-10",
+      "status": "ok",
+      "last_error": null,
+      "n_rows_live": 58
+    },
+    "dep_prazo": {
+      "name": "Depósitos a prazo (saldo fim de período)",
+      "sgs_code": 27805,
+      "last_available": "2026-10",
+      "status": "ok",
+      "last_error": null,
+      "n_rows_live": 58
+    },
+    "pib_mensal": {
+      "name": "PIB mensal (valores correntes)",
+      "sgs_code": 4380,
+      "last_available": "2026-10",
+      "status": "ok",
+      "last_error": null,
+      "n_rows_live": 58
+    },
+    "ibc_br": {
+      "name": "IBC-Br (índice, com ajuste sazonal; 2002=100)",
+      "sgs_code": 24364,
+      "last_available": "2026-09",
+      "status": "defasada",
+      "last_error": null,
+      "n_rows_live": 57
+    },
+    "selic_meta": {
+      "name": "Selic Meta (% a.a., fim de mês)",
+      "sgs_code": 432,
+      "last_available": "2026-11",
+      "status": "ok",
+      "last_error": null,
+      "n_rows_live": 59
+    },
+    "selic_efetiva_aa": {
+      "name": "Selic acumulada no mês anualizada (base 252)",
+      "sgs_code": 4189,
+      "last_available": "2026-11",
+      "status": "ok",
+      "last_error": null,
+      "n_rows_live": 59
+    },
+    "ipca_mm": {
+      "name": "IPCA – variação mensal",
+      "sgs_code": 433,
+      "last_available": "2026-10",
+      "status": "ok",
+      "last_error": null,
+      "n_rows_live": 58
+    },
+    "ipca_12m_bcb": {
+      "name": "IPCA – acumulado 12 meses (oficial BCB/IBGE)",
+      "sgs_code": 13522,
+      "last_available": "2026-10",
+      "status": "ok",
+      "last_error": null,
+      "n_rows_live": 58
+    },
+    "desemprego": {
+      "name": "Taxa de desocupação PNAD Contínua (trim. móvel)",
+      "sgs_code": 24369,
+      "last_available": "2026-10",
+      "status": "ok",
+      "last_error": null,
+      "n_rows_live": 58
+    }
+  }
+}
